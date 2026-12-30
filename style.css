@@ -1,5 +1,5 @@
 /* ============================================
-   ANANTHANARAYANAN B — Gen Z Portfolio CSS
+   ANANTHANARAYANAN B — Portfolio CSS
    ============================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700;800&display=swap');
@@ -684,58 +684,187 @@ body {
 }
 
 /* ============================
-   HOBBIES SECTION
+   RESEARCH & PROJECTS
    ============================ */
-#hobbies {
+#research {
   background: linear-gradient(180deg, transparent, rgba(0, 245, 255, 0.04) 50%, transparent);
 }
 
-.hobbies-grid {
+#projects {
+  background: linear-gradient(180deg, transparent, rgba(168, 85, 247, 0.04) 50%, transparent);
+}
+
+.subsection-title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 56px 0 24px;
+  text-align: center;
+}
+
+.research-card {
+  padding: 36px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: 24px;
 }
 
-.hobby-card {
-  padding: 32px;
-  text-align: center;
+.project-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
   transition-delay: var(--delay, 0s);
 }
 
-.hobby-icon {
-  font-size: 2.8rem;
-  margin-bottom: 16px;
-  display: block;
-  animation: float 3s ease-in-out infinite;
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
 }
 
-.hobby-card:nth-child(even) .hobby-icon {
-  animation-delay: 1.5s;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.hobby-card h3 {
+.project-head h3 {
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--accent-pink);
-  margin-bottom: 10px;
+  color: var(--text-primary);
+  line-height: 1.35;
 }
 
-.hobby-card p {
+.project-type {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 100px;
+  color: var(--accent-pink);
+  background: rgba(247, 37, 133, 0.1);
+  border: 1px solid rgba(247, 37, 133, 0.25);
+}
+
+.project-context {
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+  margin-bottom: 14px;
+}
+
+.project-points {
+  list-style: none;
+  flex: 1;
+}
+
+.project-points li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 8px;
   color: var(--text-secondary);
   font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.project-points li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--accent-purple);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.project-links a,
+.contact-item a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: var(--transition);
+  word-break: break-word;
+}
+
+.project-links a:hover,
+.contact-item a:hover {
+  color: var(--accent-purple);
+}
+
+.pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.pub-item {
+  padding: 24px 28px;
+  transition-delay: var(--delay, 0s);
+}
+
+.pub-item p {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  margin-top: 6px;
+}
+
+.pub-item strong {
+  color: var(--text-primary);
 }
 
 /* ============================
-   ACHIEVEMENTS SECTION
+   CERTIFICATIONS & ACTIVITIES
    ============================ */
-#achievements {
-  background: linear-gradient(180deg, transparent, rgba(168, 85, 247, 0.04) 50%, transparent);
+#certifications {
+  background: linear-gradient(180deg, transparent, rgba(247, 37, 133, 0.03) 50%, transparent);
+}
+
+.cert-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.cert-item {
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-radius: var(--radius-md);
+}
+
+.cert-main h3 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.cert-issuer {
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+}
+
+.cert-date {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent-purple);
 }
 
 .achievements-grid {
@@ -788,50 +917,12 @@ body {
   line-height: 1.7;
 }
 
-/* ============================
-   GALLERY SECTION
-   ============================ */
-#gallery {
-  background: linear-gradient(180deg, transparent, rgba(247, 37, 133, 0.04) 50%, transparent);
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-  margin-bottom: 64px;
-}
-
-.gallery-card {
-  padding: 32px;
-  text-align: center;
-  transition-delay: var(--delay, 0s);
-}
-
-.gallery-emoji {
-  font-size: 3.5rem;
-  display: block;
-  margin-bottom: 16px;
-}
-
-.gallery-info h3 {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--accent-pink);
-  margin-bottom: 10px;
-}
-
-.gallery-info p {
-  color: var(--text-secondary);
-  font-size: 0.88rem;
-}
-
 /* Stats Row */
 .stats-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
+  margin-top: 48px;
 }
 
 .stat-item {
@@ -959,6 +1050,12 @@ body {
   color: var(--text-muted);
 }
 
+.form-note {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 /* ============================
    FOOTER
    ============================ */
@@ -1053,6 +1150,10 @@ body {
 
   .hero-name { font-size: 2.2rem; }
   .avatar { width: 160px; height: 160px; }
+
+  .projects-grid, .cert-list, .achievements-grid { grid-template-columns: 1fr; }
+  .project-head { flex-direction: column; }
+  .research-card { padding: 24px; }
 
   .stats-row { grid-template-columns: repeat(2, 1fr); gap: 16px; }
 }

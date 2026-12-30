@@ -27,12 +27,11 @@ document.querySelectorAll('.nav-link').forEach(link => {
 
 // ── Typewriter Effect ─────────────────────────
 const phrases = [
-  'ML Engineer 🤖',
-  'GIS Developer 🗺️',
-  'Python Enthusiast 🐍',
-  'Data Scientist 📊',
-  'Problem Solver ⚡',
-  'Tech Explorer 🚀',
+  'SAR / InSAR time series',
+  'geospatial deep learning',
+  'satellite image segmentation',
+  'spatial big data with Spark',
+  'remote sensing pipelines',
 ];
 
 let phraseIndex = 0, charIndex = 0, isDeleting = false;
@@ -94,15 +93,17 @@ if (statsRow) statsObserver.observe(statsRow);
 function animateCount(el) {
   if (el.dataset.counted) return;
   el.dataset.counted = 'true';
-  const target = parseInt(el.dataset.target);
-  const duration = 1800;
-  const step = Math.ceil(target / (duration / 16));
-  let current = 0;
-  const counter = setInterval(() => {
-    current = Math.min(current + step, target);
-    el.textContent = current.toLocaleString() + (target >= 100 ? '+' : '');
-    if (current >= target) clearInterval(counter);
-  }, 16);
+  const target = parseFloat(el.dataset.target);
+  const decimals = parseInt(el.dataset.decimals || '0', 10);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1500;
+  const start = performance.now();
+  function tick(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    el.textContent = (target * progress).toFixed(decimals) + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }
 
 // ── Particle Canvas ───────────────────────────
@@ -205,16 +206,12 @@ const form = document.getElementById('contact-form');
 if (form) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const btn = document.getElementById('submit-btn');
-    btn.textContent = 'Sent! 🎉';
-    btn.style.background = 'linear-gradient(135deg, #39ff14, #00f5ff)';
-    btn.disabled = true;
-    setTimeout(() => {
-      btn.textContent = 'Send It 🚀';
-      btn.style.background = '';
-      btn.disabled = false;
-      form.reset();
-    }, 3000);
+    const name = document.getElementById('name-input').value.trim();
+    const email = document.getElementById('email-input').value.trim();
+    const message = document.getElementById('message-input').value.trim();
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+    window.location.href = `mailto:ananthan1284b@gmail.com?subject=${subject}&body=${body}`;
   });
 }
 
@@ -234,23 +231,6 @@ const sectionObserver = new IntersectionObserver((entries) => {
       });
     }
   });
-}, { threshold: 0.5 });
+}, { rootMargin: '-50% 0px -50% 0px' });
 
 sections.forEach(s => sectionObserver.observe(s));
-
-// ── Easter Egg: Konami Code ───────────────────
-const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-let konamiIndex = 0;
-document.addEventListener('keydown', (e) => {
-  if (e.key === konamiCode[konamiIndex]) {
-    konamiIndex++;
-    if (konamiIndex === konamiCode.length) {
-      konamiIndex = 0;
-      document.body.style.animation = 'rainbow 2s linear';
-      setTimeout(() => document.body.style.animation = '', 2000);
-      alert('🎮 Konami Code Activated! You found the easter egg, absolute legend 🔥');
-    }
-  } else {
-    konamiIndex = 0;
-  }
-});

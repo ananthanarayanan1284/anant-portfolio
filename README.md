@@ -1,31 +1,24 @@
-# Ananthanarayanan B — Personal Portfolio 🚀
+# Ananthanarayanan B — Portfolio
 
-> **Live Site:** https://ananthanarayanan1284.github.io/anant-portfolio/
+> **Live site:** https://ananthanarayanan1284.github.io/anant-portfolio/
 
-A Gen Z-aesthetic personal portfolio website featuring dark mode, glassmorphism, neon effects, smooth animations, and interactive sections.
-
-## Features
-- 🌙 Dark mode with neon cyan/purple/pink accents
-- 💎 Glassmorphism cards with hover glow effects
-- ✨ Particle canvas background animation
-- 📝 Typewriter effect for dynamic roles
-- 🎯 Scroll-reveal animations
-- 📊 Animated skill bars & stat counters
-- 📱 Fully responsive design
-- 🎮 Konami Code easter egg!
+Personal portfolio of **Ananthanarayanan B**, M.Sc. Data Science & Geoinformatics student at Digital University Kerala, working on SAR/InSAR, remote sensing and geospatial machine learning.
 
 ## Sections
-- Hero with animated avatar
-- About Me
-- Education Timeline
-- Tech Skills
-- Hobbies
-- Achievements
-- Vibes & Friends
-- Contact Form
+- **About:** profile and key figures
+- **Research:** Sentinel-1 SBAS InSAR study of landfast sea ice at Cambridge Bay, Nunavut, and publications (ECRS 2026, MDPI)
+- **Projects:** geospatial feature extraction (SegFormer), HydraNet Maps (EMIT/Landsat), Hot Oceans (marine heatwaves with Spark), Is Kochi Sinking? (InSAR subsidence), AI Continuity Editor (LLMs + Neo4j), TRMM rainfall classification
+- **Skills:** programming, ML/AI, SAR/InSAR, GIS, big data, deployment
+- **Education:** M.Sc. at Digital University Kerala; B.Sc. Mathematics at Amrita Vishwa Vidyapeetham
+- **Certifications & activities:** Google, IBM, BIA, IIRS and IIT Palakkad certificates; ECRS 2026 and MIGARS 2026
+- **Contact:** email, LinkedIn and GitHub
 
-## Built With
-HTML · CSS · Vanilla JavaScript
+## Built with
+HTML · CSS · vanilla JavaScript, deployed on GitHub Pages.
 
----
-*Crafted with 💜 by Ananthanarayanan B*
+## Run locally
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python -m http.server 8000
+```
